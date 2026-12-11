@@ -41,8 +41,6 @@ button,input,select{font:inherit;font-size:16px}
 .hero p{color:var(--mute);max-width:56ch;margin:18px 0 0;font-size:17px}
 .facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;color:var(--ink);font-size:14px;font-weight:500}
 .facts span::before{content:"";display:inline-block;width:7px;height:7px;transform:rotate(45deg);background:var(--olive);margin-right:9px;vertical-align:middle}
-.prev{display:none;margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--pale);color:var(--ink);font-size:13px}
-.prev.on{display:block}
 </style>
 <header class="top"><div class="brand">
 <img src="logo.png" width="640" height="208" alt="free zone doctor">
@@ -88,7 +86,6 @@ button,input,select{font:inherit;font-size:16px}
 @media(max-width:600px){.form .two{grid-template-columns:minmax(0,1fr)}.nav .btn{flex:1}.brand img{height:38px}}
 </style>
 <main class="band main"><div class="wrap">
-<p class="prev" id="prev">Preview mode: answers aren't sent anywhere until a webhook is added in the page settings (see the top of the script).</p>
 <div class="card" id="card" aria-live="polite"></div>
 </div></main>
 
@@ -184,7 +181,6 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const label = (id,v) => { const q=Q.find(x=>x.id===id); const o=q&&q.o.find(x=>x[0]===v); return o?o[1]:v; };
 const total = Q.length + 1;
 const lc = s => /^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase()+s.slice(1);
-if(!CONFIG.WEBHOOK_URL) document.getElementById("prev").classList.add("on");
 
 function head(n){ const pct=Math.round(n/total*100);
   return `<div class="meta"><span>${n<=Q.length?`Question ${n} of ${Q.length}`:"Last step"}</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div>`; }
