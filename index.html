@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="fzd-page" content="quiz">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Zone Doctor diagnosis</title>
 <meta name="claude:search" content="A seven-question quiz that diagnoses which UAE company setup suits a founder: freelance permit, free zone or mainland. Visitors answer multiple-choice questions, leave their contact details and get a personalised setup prescription with the checks that apply to them. Qualified leads are invited to book a call. Styled in the Free Zone Doctor brand: paper ground, ink type, olive accents and the real logo.">
@@ -215,7 +216,9 @@ function renderContact(){
     if(!contact.name) return err.textContent="Please add your first name.";
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact.email)) return err.textContent="Please check your email address.";
     if(!contact.ok) return err.textContent="Please tick the box so we can send your diagnosis.";
-    result = diagnose(); send(); step++; render();
+    result = diagnose(); send();
+    if(goResultPage()) return;
+    step++; render();
     window.scrollTo({top:document.querySelector("main").offsetTop-20,behavior:"smooth"});
   });
 }
@@ -351,11 +354,33 @@ function renderResult(){
    <h4>Check these before you pay for any package</h4><ul class="checks">${r.checks.map(c=>`<li><b>${c[0]}</b><span>${c[1]}</span></li>`).join("")}</ul>
    ${cta}
    <div class="nav"><button class="btn ghost" type="button" id="redo">Start again</button></div></div>`;
-  card.querySelector("#redo").addEventListener("click",()=>{ for(const k in a) delete a[k]; step=0; result=null; render(); });
+  card.querySelector("#redo").addEventListener("click",()=>{
+    try{ sessionStorage.removeItem(STORE_KEY); }catch(e){}
+    if(PAGE!=="quiz") { location.href = "./"; return; }
+    for(const k in a) delete a[k]; step=0; result=null; render(); });
 }
 
 function render(){ if(step<Q.length) renderQ(); else if(step===Q.length) renderContact(); else renderResult(); }
-render();
+
+// Separate result pages (/qualified/ and /not-qualified/) so each outcome can be tracked as its own page view.
+const PAGE = (document.querySelector('meta[name="fzd-page"]')||{}).content || "quiz";
+const STORE_KEY = "fzd-diagnosis";
+function goResultPage(){
+  try{
+    sessionStorage.setItem(STORE_KEY, JSON.stringify({a, contact, result}));
+    // Give the webhook a moment to leave before the page changes (it also uses keepalive).
+    setTimeout(()=>{ location.href = result.qualified ? "qualified/" : "not-qualified/"; }, 400);
+    return true;
+  }catch(e){ return false; } // storage blocked: show the result on this page instead
+}
+if(PAGE==="quiz"){ render(); }
+else{
+  let saved = null;
+  try{ saved = JSON.parse(sessionStorage.getItem(STORE_KEY)||"null"); }catch(e){}
+  if(saved && saved.result){
+    Object.assign(a, saved.a); contact = saved.contact; result = saved.result; step = Q.length+1; render();
+  } else { location.replace("./"); }
+}
 }
 </script>
 </body>
