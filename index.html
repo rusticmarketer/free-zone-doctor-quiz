@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Zone Doctor diagnosis</title>
+<meta name="claude:search" content="A seven-question quiz that diagnoses which UAE company setup suits a founder: freelance permit, free zone or mainland. Visitors answer multiple-choice questions, leave their contact details and get a personalised setup prescription with the checks that apply to them. Qualified leads are invited to book a call. Styled in the Free Zone Doctor brand: paper ground, ink type, olive accents and the real logo.">
+<link rel="icon" type="image/png" href="mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Free Zone Doctor brand (brand-intelligence/visual-guidelines.md):
+   paper ground with a light stationery texture, white document surfaces,
+   ink type, restrained olive accents, pale-highlight selections,
+   Plus Jakarta Sans throughout, logo used as supplied. Light only. */
+:root{color-scheme:light;
+  --paper:#F5F6F0;--ink:#1D241C;--olive:#7A8246;--pale:#DDE5B8;--mute:#63705E;--line:#B3BDA5;--surface:#FFFFFF;
+  --soft:#E6EAD8;--on-ink:#F5F6F0;--on-ink-mute:#C6CDBC}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .14 0 0 0 0 .11 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.08}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--olive);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:22px max(5vw,16px) 0}
+.brand{display:flex;align-items:center;max-width:720px;margin:0 auto}
+.brand img{display:block;height:54px;width:auto}
+.hero{padding:clamp(36px,6vw,72px) max(5vw,16px) clamp(28px,4vw,40px)}
+.kicker{margin:0 0 16px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.hero h1{font-size:clamp(34px,6.4vw,54px);font-weight:500;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 strong{font-weight:800}
+.hero p{color:var(--mute);max-width:56ch;margin:18px 0 0;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;color:var(--ink);font-size:14px;font-weight:500}
+.facts span::before{content:"";display:inline-block;width:7px;height:7px;transform:rotate(45deg);background:var(--olive);margin-right:9px;vertical-align:middle}
+.prev{display:none;margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--pale);color:var(--ink);font-size:13px}
+.prev.on{display:block}
+</style>
+<header class="top"><div class="brand">
+<img src="logo.png" width="640" height="208" alt="free zone doctor">
+</div></header>
+<section class="hero"><div class="wrap">
+<p class="kicker">Setup diagnosis · for founders</p>
+<h1><strong>Which UAE setup</strong> actually fits your company?</h1>
+<p>Answer seven questions and get your setup diagnosis before anyone quotes you a package. Free zone, mainland or a freelance permit: we start with what your company is for.</p>
+<div class="facts"><span>7 questions</span><span>About 2 minutes</span><span>Get immediate diagnosis</span></div>
+</div></section>
+
+<style>
+.main{padding-top:0}
+.card{background:var(--surface);border:1px solid var(--soft);border-radius:16px;padding:clamp(20px,4vw,36px);box-shadow:0 1px 2px rgba(29,36,28,.04),0 22px 50px -28px rgba(29,36,28,.28)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.bar{height:6px;border-radius:6px;background:var(--soft);overflow:hidden;margin-bottom:26px}
+.bar i{display:block;height:100%;background:var(--olive);width:0;transition:width .35s ease}
+.q h2{font-size:clamp(22px,3.6vw,28px);font-weight:700;letter-spacing:-.01em}
+.q .hint{color:var(--mute);margin:8px 0 0;font-size:15px}
+.opts{display:grid;gap:10px;margin-top:22px}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;min-height:56px;padding:14px 16px;border-radius:12px;border:1.5px solid var(--soft);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--line);background:#FAFBF6}
+.opt[aria-pressed=true]{border-color:var(--olive);background:var(--pale)}
+.opt b{display:block;font-weight:600}
+.opt small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.opt[aria-pressed=true] small{color:var(--ink)}
+.dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:var(--surface);margin-top:2px}
+.opt[aria-pressed=true] .dot{border:6px solid var(--olive)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.btn{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--ink);color:var(--on-ink);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:background .15s}
+.btn:hover{background:#2C3529}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.ghost:hover{background:var(--paper)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.form{display:grid;gap:16px;margin-top:22px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.form input[type=text],.form input[type=email],.form input[type=tel]{min-height:48px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.form input::placeholder{color:#8B9585}
+.form input:focus{border-color:var(--olive);background:var(--surface)}
+.form .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.consent{display:flex!important;grid-template-columns:none;gap:10px;align-items:flex-start;font-weight:400!important;color:var(--mute)}
+.consent input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--olive)}
+.err{color:#A23A2C;font-size:14px;min-height:1em;margin:0}
+@media(max-width:600px){.form .two{grid-template-columns:minmax(0,1fr)}.nav .btn{flex:1}.brand img{height:38px}}
+</style>
+<main class="band main"><div class="wrap">
+<p class="prev" id="prev">Preview mode: answers aren't sent anywhere until a webhook is added in the page settings (see the top of the script).</p>
+<div class="card" id="card" aria-live="polite"></div>
+</div></main>
+
+<style>
+.rx h2{font-size:clamp(26px,4.4vw,36px);font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.tag::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--olive)}
+.lead{color:var(--mute);margin:10px 0 0}
+.ops{display:grid;gap:14px;margin-top:22px}
+.op{border:1px solid var(--soft);border-radius:12px;padding:18px 20px;background:var(--surface)}
+.op.first{border:1.5px solid var(--olive);border-left:5px solid var(--olive);background:var(--paper)}
+.op p{margin:10px 0 0}
+.rk{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--pale);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.op:not(.first) .rk{background:var(--soft);color:var(--mute)}
+.op h3{font-size:20px;font-weight:700}
+.optop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.optop .rk{margin-bottom:0}
+.zl{display:flex;gap:6px}
+.zc{width:44px;height:44px;border-radius:50%;border:1px solid var(--soft);background:#fff;object-fit:cover;flex:none;box-shadow:0 1px 2px rgba(29,36,28,.08)}
+.zc.mono{display:inline-grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--ink);background:var(--soft)}
+.eg{color:var(--mute);font-size:14px;margin-top:4px!important}
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0}
+.facts3 div{background:var(--surface);border:1px solid var(--soft);border-radius:10px;padding:10px 12px}
+.op:not(.first) .facts3 div{background:var(--paper)}
+.facts3 dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.facts3 dd{margin:4px 0 0;font-size:14px;font-weight:600}
+.lvl{display:inline-flex;gap:4px;margin-right:4px}.lvl i{width:7px;height:7px;transform:rotate(45deg);background:var(--line)}.lvl i.on{background:var(--olive)}
+.pm{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:5px;font-size:15px}
+.pm li{padding-left:24px;position:relative}
+.pm li::before{position:absolute;left:0;top:0;width:18px;text-align:center;font-weight:800}
+.plus li::before{content:"+";color:var(--olive)}.minus li::before{content:"\2212";color:#A23A2C}
+.trade{font-size:15px;color:var(--mute)}.trade b{color:var(--ink)}
+.rx h4{margin:26px 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.checks,.out{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.out{gap:8px;font-size:15px;color:var(--mute)}.out b{color:var(--ink)}
+.checks li{padding:14px 16px;border:1px solid var(--soft);border-radius:12px;background:var(--surface)}
+.checks b{display:block}
+.checks span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:600px){.facts3{grid-template-columns:minmax(0,1fr)}}
+.cta{margin-top:28px;padding:24px;border-radius:14px;background:var(--ink);color:var(--on-ink)}
+.cta h3{font-size:22px}
+.cta p{color:var(--on-ink-mute);margin:8px 0 16px}
+.cta .btn{background:var(--pale);color:var(--ink)}
+.cta .btn:hover{background:#E9EFCB}
+.cta .row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.cta a.link{color:var(--pale)}
+.fine{font-size:13px;color:var(--mute);margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+</style>
+<footer class="band" style="padding-top:0"><div class="wrap fine">
+Free Zone Doctor gives general setup guidance, not tax or legal advice. Fees and rules change often; your call confirms what applies to your company. We use your details only to send your diagnosis and follow up about your setup.
+</div></footer>
+
+<script>
+{
+/* ---------- SETTINGS: edit these four lines before you go live ---------- */
+const CONFIG = {
+  BOOKING_URL: "https://calendly.com/your-link/diagnosis",   // your call-booking page
+  WHATSAPP: "",                                             // e.g. "971501234567" (no + or spaces)
+  GUIDE_URL: "",                                            // link to the UAE Business Setup Guide
+  WEBHOOK_URL: ""                                           // Make / Zapier / Google Apps Script URL that receives each lead
+};
+const QUALIFY_AT = 6; // score needed to show the booking call first
+
+const Q = [
+ {id:"activity",q:"What will your company mainly do?",hint:"Pick the closest. Your activities decide which licences can cover you.",o:[
+  ["consult","Consulting, coaching or freelance services","Selling your own expertise"],
+  ["agency","Agency, marketing or tech services","A team delivering for clients"],
+  ["ecom","E-commerce or trading goods","Physical or digital products"],
+  ["holding","Holding or investment company","Owning assets or other companies"],
+  ["other","Something else, or not sure yet",""]]},
+ {id:"clients",q:"Who pays you, and where are they?",hint:"This decides your tax route and whether a free zone fits.",o:[
+  ["abroad","Mostly clients outside the UAE",""],
+  ["mix","A mix of UAE and international clients",""],
+  ["uae_co","Mostly companies on the UAE mainland",""],
+  ["uae_ind","Mostly individuals or consumers in the UAE",""]]},
+ {id:"visas",q:"Who needs a UAE visa in the next 12 months?",hint:"Your package sets how many visas you can get.",o:[
+  ["none","No one, I'll live elsewhere",""],["me","Just me",""],["small","Me plus 1–2 people",""],["team","Me plus 3 or more",""]]},
+ {id:"space",q:"What workspace do you need?",hint:"",o:[
+  ["remote","Remote is fine, no physical office","A flexi-desk or virtual address"],
+  ["office","A small private office","Room for a team"],
+  ["premises","A shop, warehouse or showroom",""]]},
+ {id:"revenue",q:"What revenue do you expect in year one?",hint:"In UAE dirhams. A rough band is enough.",o:[
+  ["low","Under AED 375,000",""],["mid","AED 375,000 to 3 million",""],["high","Over AED 3 million",""],["unsure","Not sure yet",""]]},
+ {id:"timeline",q:"When do you want your licence?",hint:"",o:[
+  ["now","Within 30 days",""],["soon","In 1–3 months",""],["later","In 3–6 months",""],["research","Just researching for now",""]]},
+ {id:"budget",q:"What's your setup budget for year one?",hint:"Licence, visas and workspace together.",o:[
+  ["b1","Under AED 15,000",""],["b2","AED 15,000–30,000",""],["b3","AED 30,000–60,000",""],["b4","Over AED 60,000",""]]}
+];
+
+const SCORE = {timeline:{now:3,soon:2,later:1,research:0},budget:{b1:1,b2:2,b3:3,b4:3},visas:{none:0,me:1,small:2,team:2},revenue:{low:1,mid:2,high:3,unsure:1}};
+
+const a = {}; let step = 0; let contact = null; let result = null;
+const card = document.getElementById("card");
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const label = (id,v) => { const q=Q.find(x=>x.id===id); const o=q&&q.o.find(x=>x[0]===v); return o?o[1]:v; };
+const total = Q.length + 1;
+const lc = s => /^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase()+s.slice(1);
+if(!CONFIG.WEBHOOK_URL) document.getElementById("prev").classList.add("on");
+
+function head(n){ const pct=Math.round(n/total*100);
+  return `<div class="meta"><span>${n<=Q.length?`Question ${n} of ${Q.length}`:"Last step"}</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div>`; }
+
+function renderQ(){
+  const q = Q[step];
+  card.innerHTML = head(step+1) + `<div class="q"><h2>${q.q}</h2>${q.hint?`<p class="hint">${q.hint}</p>`:""}
+  <div class="opts">${q.o.map(o=>`<button class="opt" type="button" data-v="${o[0]}" aria-pressed="${a[q.id]===o[0]}"><span class="dot"></span><span><b>${o[1]}</b>${o[2]?`<small>${o[2]}</small>`:""}</span></button>`).join("")}</div></div>
+  <div class="nav"><button class="btn ghost" type="button" id="back" ${step===0?"disabled":""}>Back</button><button class="btn" type="button" id="next" ${a[q.id]?"":"disabled"}>Next</button></div>`;
+  card.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{ a[q.id]=b.dataset.v; renderQ(); setTimeout(go,220); }));
+  card.querySelector("#back").addEventListener("click",()=>{ if(step>0){step--;render();} });
+  card.querySelector("#next").addEventListener("click",go);
+}
+function go(){ if(!a[Q[step].id]) return; step++; render(); }
+
+function renderContact(){
+  const c = contact || {};
+  card.innerHTML = head(total) + `<div class="q"><h2>Where should we send your diagnosis?</h2><p class="hint">Your result shows on the next screen. We'll also send a copy so you have it before you speak to any agent.</p></div>
+  <form class="form" id="f" novalidate>
+   <div class="two"><label>First name<input type="text" id="name" autocomplete="given-name" value="${esc(c.name||"")}" required></label>
+   <label>Email<input type="email" id="email" autocomplete="email" value="${esc(c.email||"")}" required></label></div>
+   <div class="two"><label>WhatsApp number<input type="tel" id="phone" autocomplete="tel" placeholder="+971 50 123 4567" value="${esc(c.phone||"")}"></label>
+   <label>Country you live in now<input type="text" id="country" autocomplete="country-name" value="${esc(c.country||"")}"></label></div>
+   <label class="consent"><input type="checkbox" id="ok" ${c.ok?"checked":""}><span>I agree that Free Zone Doctor can contact me about my diagnosis by email or WhatsApp. I can opt out at any time.</span></label>
+   <p class="err" id="err"></p>
+   <div class="nav" style="margin-top:0"><button class="btn ghost" type="button" id="back">Back</button><button class="btn" type="submit">See my diagnosis</button></div>
+  </form>`;
+  card.querySelector("#back").addEventListener("click",()=>{ step--; render(); });
+  card.querySelector("#f").addEventListener("submit",e=>{
+    e.preventDefault();
+    const v = id => card.querySelector("#"+id).value.trim();
+    contact = {name:v("name"),email:v("email"),phone:v("phone"),country:v("country"),ok:card.querySelector("#ok").checked};
+    const err = card.querySelector("#err");
+    if(!contact.name) return err.textContent="Please add your first name.";
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact.email)) return err.textContent="Please check your email address.";
+    if(!contact.ok) return err.textContent="Please tick the box so we can send your diagnosis.";
+    result = diagnose(); send(); step++; render();
+    window.scrollTo({top:document.querySelector("main").offsetTop-20,behavior:"smooth"});
+  });
+}
+
+/* ---------- Setup options and how each answer moves their fit ---------- */
+const ZN = {ajman:"Ajman Free Zone",dmcc:"DMCC",ifza:"IFZA",jafza:"JAFZA",meydan:"Meydan Free Zone",rakez:"RAKEZ",shams:"Shams",spc:"SPC Free Zone"};
+const zoneRow = zs => `<div class="zl">${zs.map(z=>{ if(z.startsWith("m:")){ const [,ab,full]=z.split(":"); return `<span class="zc mono" title="${full}" aria-label="${full}">${ab}</span>`; }
+  return `<img class="zc" src="zones/${z}.png" alt="${ZN[z]}" title="${ZN[z]}" width="48" height="48" loading="lazy">`; }).join("")}</div>`;
+const TOPIC = {activity:"what you do",clients:"who pays you",visas:"your visa needs",space:"your workspace",revenue:"your expected revenue",budget:"your budget"};
+const OPTIONS = [
+ {id:"freelance",zones:["shams","rakez"],name:"Freelance permit",eg:"e.g. Shams or RAKEZ freelancer permits",
+  what:"A permit to trade in your own name under a free zone, without forming a company.",
+  cost:1,visas:"Usually your own visa only",market:"Best for clients abroad; mainland work is limited",
+  trade:["You trade as yourself, so there's no separate company to sell, add partners to or hire through.","Some banks and larger clients prefer to contract with a company."],
+  pts:{activity:{consult:3,agency:1,ecom:-4,holding:-6,other:-1},visas:{none:1,me:3,small:-4,team:-6},space:{remote:2,office:-3,premises:-6},clients:{abroad:2,mix:1,uae_co:0,uae_ind:-1},budget:{b1:3,b2:2,b3:0,b4:-1},revenue:{low:2,mid:0,high:-3,unsure:0}}},
+ {id:"north",zones:["ajman","rakez","spc"],name:"Lower-cost free zone outside Dubai",eg:"e.g. Ajman Free Zone, RAKEZ or SPC Free Zone",
+  what:"A full free zone company at a lower licence cost, usually on a flexi-desk.",
+  cost:1,visas:"A small allowance that grows with your workspace",market:"Clients abroad and in free zones; mainland work needs extra steps",
+  trade:["A non-Dubai address can matter for some clients and banks.","Check renewal costs too, not just the first-year offer."],
+  pts:{activity:{consult:2,agency:2,ecom:1,holding:1,other:1},visas:{none:2,me:2,small:1,team:-1},space:{remote:2,office:0,premises:-2},clients:{abroad:2,mix:1,uae_co:-2,uae_ind:-2},budget:{b1:3,b2:2,b3:0,b4:-1}}},
+ {id:"flexi",zones:["ifza","meydan"],name:"Dubai free zone, flexi-desk",eg:"e.g. IFZA or Meydan Free Zone",
+  what:"A Dubai free zone company with a shared desk, no private office.",
+  cost:2,visas:"A few visas, depending on the zone and package",market:"Clients abroad and in free zones; mainland work needs a permit",
+  trade:["Visa numbers are capped on flexi-desk packages, so a growing team may need to upgrade.","Costs more than zones outside Dubai for a similar licence."],
+  pts:{activity:{consult:2,agency:2,ecom:1,holding:1,other:1},visas:{none:0,me:2,small:2,team:-2},space:{remote:3,office:-1,premises:-3},clients:{abroad:2,mix:2,uae_co:-1,uae_ind:-1},budget:{b1:-2,b2:2,b3:2,b4:1}}},
+ {id:"office",zones:["dmcc","ifza","meydan"],name:"Dubai free zone with private office",eg:"e.g. DMCC, IFZA or Meydan office packages",
+  what:"A Dubai free zone company with its own office, sized for the visas you need.",
+  cost:3,visas:"Grows with your office size",market:"Clients abroad and in free zones; mainland work needs a permit",
+  trade:["Rent is a fixed yearly cost, whatever your revenue.","Office packages lock you in for a year or more."],
+  pts:{activity:{consult:0,agency:2,ecom:1,holding:0,other:0},visas:{none:-2,me:-1,small:1,team:4},space:{remote:-2,office:4,premises:-1},clients:{abroad:1,mix:1,uae_co:0,uae_ind:0},budget:{b1:-4,b2:-1,b3:2,b4:3},revenue:{low:-1,mid:0,high:1,unsure:0}}},
+ {id:"ecom",zones:["jafza","m:DCC:Dubai CommerCity"],name:"E-commerce or logistics free zone",eg:"e.g. Dubai CommerCity or JAFZA",
+  what:"Free zones set up for online selling, storage and shipping goods.",
+  cost:2,visas:"Depends on your space; warehouse packages allow more",market:"Built for goods; check the rules for selling to UAE consumers",
+  trade:["Only worth it if you hold or ship physical stock.","Warehouse space adds a fixed cost."],
+  pts:{activity:{consult:-5,agency:-5,ecom:5,holding:-5,other:-1},space:{remote:1,office:0,premises:2},clients:{abroad:1,mix:1,uae_co:0,uae_ind:1},budget:{b1:-2,b2:1,b3:2,b4:2}}},
+ {id:"permit",zones:["m:DET:Dubai Department of Economy and Tourism"],name:"Free zone company with a Dubai mainland permit",eg:"A Dubai free zone licence plus a permit to work on the mainland",
+  what:"Keeps a free zone company but adds a permit to take on Dubai mainland work.",
+  cost:2,visas:"As your free zone package allows",market:"Abroad, free zones and the Dubai mainland",
+  trade:["Mainland income usually doesn't qualify for the 0% free zone rate.","Not every activity can get a permit, so check yours first."],
+  pts:{activity:{consult:1,agency:2,ecom:0,holding:-4,other:0},clients:{abroad:-3,mix:3,uae_co:3,uae_ind:1},space:{remote:1,office:1,premises:-2},budget:{b1:-2,b2:0,b3:2,b4:1}}},
+ {id:"mainland",zones:["m:DET:Dubai Department of Economy and Tourism"],name:"Dubai mainland licence",eg:"Licensed by Dubai's Department of Economy and Tourism",
+  what:"A company licensed to trade anywhere in the UAE, with its own office or shop.",
+  cost:3,visas:"Grows with your office or premises",market:"The whole UAE market, including government work",
+  trade:["You need a physical office or premises, which raises fixed costs.","Corporate tax applies at the standard rates; there's no free zone 0% route."],
+  pts:{activity:{consult:0,agency:1,ecom:2,holding:-2,other:1},clients:{abroad:-3,mix:1,uae_co:4,uae_ind:4},space:{remote:-2,office:2,premises:5},visas:{none:-1,me:0,small:0,team:1},budget:{b1:-4,b2:-1,b3:2,b4:3}}},
+ {id:"holding",zones:["m:ADGM:Abu Dhabi Global Market","m:DIFC:Dubai International Financial Centre"],name:"Holding company structure",eg:"e.g. an ADGM or DIFC holding company, or a free zone holding licence",
+  what:"A company to own shares, property or other assets rather than to trade.",
+  cost:2,visas:"Often limited or none for a pure holding company",market:"Not for trading with clients",
+  trade:["Setup depends heavily on what you own and where.","Usually sits alongside a trading company, not instead of one."],
+  pts:{activity:{consult:-8,agency:-8,ecom:-8,holding:8,other:-2},budget:{b1:-2,b2:0,b3:1,b4:2}}}
+];
+
+function diagnose(){
+  const ranked = OPTIONS.map(o=>{
+    let s=0; const plus=[], minus=[];
+    for(const k in o.pts){ const p=o.pts[k][a[k]]; if(p===undefined) continue; s+=p;
+      const txt=`${TOPIC[k]} (${lc(label(k,a[k]))})`;
+      if(p>=2) plus.push([p,"Suits "+txt]); else if(p<=-2) minus.push([p,"Works against "+txt]); }
+    plus.sort((x,y)=>y[0]-x[0]); minus.sort((x,y)=>x[0]-y[0]);
+    return {o,s,plus:plus.slice(0,3).map(x=>x[1]),minus:minus.slice(0,2).map(x=>x[1])};
+  }).sort((x,y)=>y.s-x.s);
+  const top = ranked.slice(0,3);
+  const best = top[0].s;
+  const out = ranked.slice(3).filter(r=>r.s<best-6 && r.minus.length).slice(0,3)
+    .map(r=>[r.o.name, r.minus[0].replace("Works against","It doesn't fit")]);
+  if(a.visas!=="none") out.push(["Offshore company","It can't sponsor any UAE residence visa."]);
+
+  const checks = [];
+  if(a.clients!=="abroad") checks.push(["Check how much of your income qualifies for 0%","A free zone company pays 0% only on qualifying income. If other income goes over the lower of 5% of revenue or AED 5m, you lose the 0% rate for that year and the next four."]);
+  else checks.push(["Match your activities to what you'll invoice","Each licence lists its activities, and some packages limit you to one group. Choose them before you pay."]);
+  if(a.visas!=="none") checks.push(["Price your visas separately","Your package sets how many visas you can get, and each visa is an extra cost on top of the licence."]);
+  if(a.revenue==="mid"||a.revenue==="high") checks.push(["Plan for VAT registration","Once taxable sales pass AED 375,000 over 12 months, VAT registration is mandatory, even in a loss-making year."]);
+  if(a.revenue==="low"||a.revenue==="mid") checks.push(["Compare the free zone route with Small Business Relief","Relief for revenue up to AED 3m runs to the end of 2029, but a qualifying free zone company can't use it. Compare both for your numbers."]);
+  checks.push(["Put your corporate tax deadline in the calendar","Your company must register for corporate tax within three months of incorporation. Missing it can cost AED 10,000."]);
+
+  let score = 0; for(const k in SCORE) score += SCORE[k][a[k]]||0;
+  const qualified = score>=QUALIFY_AT && a.timeline!=="research";
+  return {top,out,checks:checks.slice(0,4),score,qualified,route:{t:top[0].o.name}};
+}
+
+function send(){
+  const src = new URLSearchParams(location.search);
+  const payload = {submitted_at:new Date().toString(),contact:{name:contact.name,email:contact.email,phone:contact.phone,country:contact.country,consent:contact.ok},
+    answers:Object.fromEntries(Q.map(q=>[q.id,{value:a[q.id],label:label(q.id,a[q.id])}])),
+    route:result.route.t,options:result.top.map(t=>({name:t.o.name,fit:t.s})),score:result.score,qualified:result.qualified,
+    source:src.get("utm_source")||src.get("src")||"",campaign:src.get("utm_campaign")||"",content:src.get("utm_content")||""};
+  if(!CONFIG.WEBHOOK_URL) { console.info("Lead (preview, not sent):",payload); return; }
+  try{ fetch(CONFIG.WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),keepalive:true}).catch(()=>{}); }catch(e){}
+}
+
+function bookingLink(){
+  if(!CONFIG.BOOKING_URL) return "";
+  try{ const u=new URL(CONFIG.BOOKING_URL); u.searchParams.set("name",contact.name); u.searchParams.set("email",contact.email); return u.toString(); }catch(e){ return CONFIG.BOOKING_URL; }
+}
+function waLink(){
+  if(!CONFIG.WHATSAPP) return "";
+  return "https://wa.me/"+CONFIG.WHATSAPP+"?text="+encodeURIComponent(`Hi, I'm ${contact.name}. I just did the Free Zone Doctor diagnosis and got: ${result.route.t}.`);
+}
+
+function renderResult(){
+  const r = result, book = bookingLink(), wa = waLink();
+  const rank = ["Best fit","Strong alternative","Worth comparing"];
+  const cost = n => `<span class="lvl" aria-label="${["","Lower","Medium","Higher"][n]} cost">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span> ${["","Lower","Medium","Higher"][n]}`;
+  const opt = (t,i) => `<article class="op ${i===0?"first":""}"><div class="ophead"><div class="optop"><span class="rk">${rank[i]}</span>${zoneRow(t.o.zones)}</div><h3>${t.o.name}</h3><p class="eg">${t.o.eg}</p></div>
+    <p>${t.o.what}</p>
+    <dl class="facts3"><div><dt>Setup cost</dt><dd>${cost(t.o.cost)}</dd></div><div><dt>Visas</dt><dd>${t.o.visas}</dd></div><div><dt>Who you can serve</dt><dd>${t.o.market}</dd></div></dl>
+    ${t.plus.length?`<ul class="pm plus">${t.plus.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+    ${t.minus.length?`<ul class="pm minus">${t.minus.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+    <p class="trade"><b>Trade-offs:</b> ${t.o.trade.join(" ")}</p></article>`;
+  const cta = r.qualified
+   ? `<div class="cta"><h3>${esc(contact.name)}, you're ready for a proper diagnosis</h3><p>Your timeline and budget mean it's worth checking these options against your exact activities now. On a short call we'll compare them with real costs before you pay anyone.</p>
+      <div class="row">${book?`<a class="btn" href="${esc(book)}" target="_blank" rel="noopener">Book your diagnosis call</a>`:""}${wa?`<a class="link" href="${esc(wa)}" target="_blank" rel="noopener">Or message us on WhatsApp</a>`:""}</div></div>`
+   : `<div class="cta"><h3>Not ready to book yet? Start with the guide</h3><p>${a.timeline==="research"?"You're still researching, so":"Before you commit,"} read the UAE Business Setup Guide and compare these options in your own time. When your plans firm up, take this diagnosis again or book a call.</p>
+      <div class="row">${CONFIG.GUIDE_URL?`<a class="btn" href="${esc(CONFIG.GUIDE_URL)}" target="_blank" rel="noopener">Get the setup guide</a>`:""}${book?`<a class="link" href="${esc(book)}" target="_blank" rel="noopener">Book a call anyway</a>`:""}</div></div>`;
+  card.innerHTML = `<div class="rx"><span class="tag">Your setup diagnosis</span><h2>Your three best-fit setups, ${esc(contact.name)}</h2>
+   <p class="lead">We compared eight UAE setup routes against your answers. Here are the three that fit best, what in your answers points to each, and what to weigh.</p>
+   <div class="ops">${r.top.map(opt).join("")}</div>
+   ${r.out.length?`<h4>Less suited to your answers</h4><ul class="out">${r.out.map(x=>`<li><b>${x[0]}.</b> ${esc(x[1])}</li>`).join("")}</ul>`:""}
+   <h4>Check these before you pay for any package</h4><ul class="checks">${r.checks.map(c=>`<li><b>${c[0]}</b><span>${c[1]}</span></li>`).join("")}</ul>
+   ${cta}
+   <div class="nav"><button class="btn ghost" type="button" id="redo">Start again</button></div></div>`;
+  card.querySelector("#redo").addEventListener("click",()=>{ for(const k in a) delete a[k]; step=0; result=null; render(); });
+}
+
+function render(){ if(step<Q.length) renderQ(); else if(step===Q.length) renderContact(); else renderResult(); }
+render();
+}
+</script>
+</body>
+</html>
