@@ -4,7 +4,7 @@ Paste each file into the Custom Code element of the matching funnel step."""
 import pathlib, re, sys
 root = pathlib.Path(__file__).parent
 CDN = "https://cdn.jsdelivr.net/gh/rusticmarketer/free-zone-doctor-quiz@main/"
-URLS = {"quiz": "/diagnosis", "qualified": "/qualified", "not-qualified": "/not-qualified"}  # funnel step paths
+URLS = {"quiz": "/diagnosis-page", "qualified": "/qualified-page", "not-qualified": "/not-qualified-page"}  # funnel step paths
 src = (root / "index.html").read_text()
 lines = src.split("\n")
 head = "\n".join(l for l in lines[9:30])                       # font links + first <style>

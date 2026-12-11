@@ -1,8 +1,8 @@
 <div id="fzd-app"></div>
 <script>
 window.FZD_PAGE="qualified";
-window.FZD_URLS={quiz:"/diagnosis",qualified:"/qualified",notQualified:"/not-qualified"};
-fetch("https://cdn.jsdelivr.net/gh/rusticmarketer/free-zone-doctor-quiz@main/ghl/app.html").then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
+window.FZD_URLS={quiz:"/diagnosis-page",qualified:"/qualified-page",notQualified:"/not-qualified-page"};
+fetch("https://cdn.jsdelivr.net/gh/rusticmarketer/free-zone-doctor-quiz@09a24f1da501/ghl/app.html").then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
 var el=document.getElementById("fzd-app");el.innerHTML=h;
 el.querySelectorAll("script").forEach(function(o){var s=document.createElement("script");s.textContent=o.textContent;o.replaceWith(s)})
 }).catch(function(){document.getElementById("fzd-app").innerHTML="<p style='padding:40px;font-family:sans-serif'>The diagnosis did not load. Please refresh the page.</p>"});
