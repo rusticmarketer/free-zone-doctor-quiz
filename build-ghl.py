@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Builds the three GoHighLevel custom-code blocks (ghl/*.html) from index.html.
+Paste each file into the Custom Code element of the matching funnel step."""
+import pathlib, re, sys
+root = pathlib.Path(__file__).parent
+CDN = "https://cdn.jsdelivr.net/gh/rusticmarketer/free-zone-doctor-quiz@main/"
+URLS = {"quiz": "/", "qualified": "/qualified", "not-qualified": "/not-qualified"}  # funnel step paths
+src = (root / "index.html").read_text()
+lines = src.split("\n")
+head = "\n".join(l for l in lines[9:30])                       # font links + first <style>
+body = src.split("<body>", 1)[1].split("</body>", 1)[0]
+def rep(s, old, new, n=1):
+    assert s.count(old) == n, (old, s.count(old)); return s.replace(old, new)
+body = rep(body, 'src="habitat-logo.png"', f'src="{CDN}habitat-logo.png"')
+body = rep(body, 'src="zones/${z}.png"', f'src="{CDN}zones/${{z}}.png"')
+body = rep(body, """const PAGE = (document.querySelector('meta[name="fzd-page"]')||{}).content || "quiz";""",
+           'const PAGE = window.FZD_PAGE || "quiz";')
+body = rep(body, 'location.href = "./"', 'location.href = window.FZD_URLS.quiz')
+body = rep(body, 'location.replace("./")', 'location.replace(window.FZD_URLS.quiz)')
+body = rep(body, 'location.href = result.qualified ? "qualified/" : "not-qualified/"',
+           'location.href = result.qualified ? window.FZD_URLS.qualified : window.FZD_URLS.notQualified')
+out = root / "ghl"; out.mkdir(exist_ok=True)
+for page in ["quiz", "qualified", "not-qualified"]:
+    cfg = (f'<script>window.FZD_PAGE="{page}";window.FZD_URLS={{quiz:"{URLS["quiz"]}",'
+           f'qualified:"{URLS["qualified"]}",notQualified:"{URLS["not-qualified"]}"}};</script>\n')
+    (out / f"{page}.html").write_text(cfg + head + "\n" + body.strip() + "\n")
+    print(page, len((out / f"{page}.html").read_text()), "chars")
