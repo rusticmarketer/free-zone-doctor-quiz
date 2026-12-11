@@ -20,7 +20,9 @@ body = rep(body, 'location.replace("./")', 'location.replace(window.FZD_URLS.qui
 body = rep(body, 'location.href = result.qualified ? "qualified/" : "not-qualified/"',
            'location.href = result.qualified ? window.FZD_URLS.qualified : window.FZD_URLS.notQualified')
 out = root / "ghl"; out.mkdir(exist_ok=True)
-app = "\n".join(l.strip() for l in (head + "\n" + body.strip()).split("\n") if l.strip())
+GHL_RESET = ('<style>.c-section:has(#fzd-app),.c-section:has(#fzd-app) .c-row,.c-section:has(#fzd-app) .c-column'
+             '{padding:0!important;margin:0!important}.c-section:has(#fzd-app) .inner{max-width:none!important;width:100%!important}</style>')
+app = GHL_RESET + "\n" + "\n".join(l.strip() for l in (head + "\n" + body.strip()).split("\n") if l.strip())
 (out / "app.html").write_text(app + "\n")
 print("app", len(app), "chars")
 SHA = sys.argv[1] if len(sys.argv) > 1 else "main"
