@@ -140,7 +140,7 @@ Free Zone Doctor gives general setup guidance, not tax or legal advice. Fees and
 {
 /* ---------- SETTINGS: edit these four lines before you go live ---------- */
 const CONFIG = {
-  BOOKING_URL: "https://calendly.com/your-link/diagnosis",   // your call-booking page
+  BOOKING_URL: "https://links.thehabitat.ae/widget/bookings/business-setup-discovery-call-30",   // your call-booking page
   WHATSAPP: "",                                             // e.g. "971501234567" (no + or spaces)
   GUIDE_URL: "",                                            // link to the UAE Business Setup Guide
   WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/qz8eYoPSulYEd5FDmRrh/webhook-trigger/6d5aa863-6a3a-4f7d-b8bf-49259115d9bd" // GoHighLevel inbound webhook
@@ -324,7 +324,7 @@ function send(){
 
 function bookingLink(){
   if(!CONFIG.BOOKING_URL) return "";
-  try{ const u=new URL(CONFIG.BOOKING_URL); u.searchParams.set("name",contact.name); u.searchParams.set("email",contact.email); return u.toString(); }catch(e){ return CONFIG.BOOKING_URL; }
+  try{ const u=new URL(CONFIG.BOOKING_URL); u.searchParams.set("first_name",contact.name); u.searchParams.set("email",contact.email); if(contact.phone) u.searchParams.set("phone",contact.phone); return u.toString(); }catch(e){ return CONFIG.BOOKING_URL; }
 }
 function waLink(){
   if(!CONFIG.WHATSAPP) return "";
