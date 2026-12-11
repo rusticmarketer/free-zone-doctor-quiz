@@ -45,7 +45,7 @@ button,input,select{font:inherit;font-size:16px}
 <header class="top"><div class="brand">
 <img src="habitat-logo.png" width="708" height="155" alt="Habitat">
 </div></header>
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wrap" id="hero">
 <h1><strong>Which UAE setup</strong> actually fits your company?</h1>
 <p>Answer seven questions and get your setup diagnosis before anyone quotes you a package.</p>
 </div></section>
@@ -352,7 +352,9 @@ function renderResult(){
       <div class="row">${book?`<a class="btn" href="${esc(book)}" target="_blank" rel="noopener">Book your diagnosis call</a>`:""}${wa?`<a class="link" href="${esc(wa)}" target="_blank" rel="noopener">Or message us on WhatsApp</a>`:""}</div></div>`
    : `<div class="cta"><h3>Not ready to book yet? Start with the guide</h3><p>${a.timeline==="research"?"You're still researching, so":"Before you commit,"} read the UAE Business Setup Guide and compare these options in your own time. When your plans firm up, take this diagnosis again or book a call.</p>
       <div class="row">${CONFIG.GUIDE_URL?`<a class="btn" href="${esc(CONFIG.GUIDE_URL)}" target="_blank" rel="noopener">Get the setup guide</a>`:""}${book?`<a class="link" href="${esc(book)}" target="_blank" rel="noopener">Book a call anyway</a>`:""}</div></div>`;
-  card.innerHTML = `<div class="rx"><span class="tag">Your setup diagnosis</span><h2>Your three best-fit setups, ${esc(contact.name)}</h2>
+  const hero = document.getElementById("hero");
+  if(hero) hero.innerHTML = `<span class="tag">Your setup diagnosis</span><h1 style="margin-top:14px">${esc(contact.name)}, here are your <strong>best-fit UAE setups</strong></h1><p>Based on your seven answers. Use it to shortlist, then confirm fees and rules on a call before you pay for any package.</p>`;
+  card.innerHTML = `<div class="rx"><h2>Your three best-fit setups</h2>
    <p class="lead">We compared eight UAE setup routes against your answers. Here are the three that fit best, what in your answers points to each, and what to weigh.</p>
    <div class="ops">${r.top.map(opt).join("")}</div>
    ${r.out.length?`<h4>Less suited to your answers</h4><ul class="out">${r.out.map(x=>`<li><b>${x[0]}.</b> ${esc(x[1])}</li>`).join("")}</ul>`:""}
