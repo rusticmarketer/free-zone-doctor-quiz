@@ -199,8 +199,7 @@ function renderContact(){
   <form class="form" id="f" novalidate>
    <div class="two"><label>First name<input type="text" id="name" autocomplete="given-name" value="${esc(c.name||"")}" required></label>
    <label>Email<input type="email" id="email" autocomplete="email" value="${esc(c.email||"")}" required></label></div>
-   <div class="two"><label>WhatsApp number<input type="tel" id="phone" autocomplete="tel" placeholder="+971 50 123 4567" value="${esc(c.phone||"")}"></label>
-   <label>Country you live in now<input type="text" id="country" autocomplete="country-name" value="${esc(c.country||"")}"></label></div>
+   <label>WhatsApp number, with country code<input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="+971 50 123 4567" value="${esc(c.phone||"")}" required></label>
    <label class="consent"><input type="checkbox" id="ok" ${c.ok?"checked":""}><span>I agree that Habitat can contact me about my diagnosis by email or WhatsApp. I can opt out at any time.</span></label>
    <p class="err" id="err"></p>
    <div class="nav" style="margin-top:0"><button class="btn ghost" type="button" id="back">Back</button><button class="btn" type="submit">See my diagnosis</button></div>
@@ -209,10 +208,13 @@ function renderContact(){
   card.querySelector("#f").addEventListener("submit",e=>{
     e.preventDefault();
     const v = id => card.querySelector("#"+id).value.trim();
-    contact = {name:v("name"),email:v("email"),phone:v("phone"),country:v("country"),ok:card.querySelector("#ok").checked};
+    contact = {name:v("name"),email:v("email"),phone:v("phone"),ok:card.querySelector("#ok").checked};
     const err = card.querySelector("#err");
     if(!contact.name) return err.textContent="Please add your first name.";
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact.email)) return err.textContent="Please check your email address.";
+    const ph = phoneE164(contact.phone);
+    if(!ph) return err.textContent = contact.phone ? "Please enter a valid WhatsApp number with your country code, e.g. +971 50 123 4567." : "Please add your WhatsApp number.";
+    contact.phone = ph;
     if(!contact.ok) return err.textContent="Please tick the box so we can send your diagnosis.";
     result = diagnose(); send();
     if(goResultPage()) return;
@@ -297,21 +299,25 @@ function diagnose(){
   return {top,out,checks:checks.slice(0,4),score,qualified,route:{t:top[0].o.name}};
 }
 
+/* Accepts +971 50 123 4567, 00971501234567, (+44) 7700-900123 etc. Returns +<digits> or "" if invalid. */
+function phoneE164(raw){
+  let s = String(raw||"").trim();
+  if(!/^[+\d\s().-]+$/.test(s)) return "";
+  s = s.replace(/[\s().-]/g,"");
+  if(s.startsWith("00")) s = "+" + s.slice(2);
+  if(!/^\+[1-9]\d{7,14}$/.test(s)) return "";
+  return s;
+}
 function send(){
-  const src = new URLSearchParams(location.search);
   const ans = k => label(k,a[k]);
   /* Flat fields so each one can be mapped in GoHighLevel */
   const payload = {
-    first_name: contact.name, email: contact.email, phone: contact.phone, country: contact.country,
+    first_name: contact.name, email: contact.email, phone: contact.phone,
     consent: contact.ok ? "yes" : "no",
     company_activity: ans("activity"), who_pays: ans("clients"), visas_needed: ans("visas"),
     workspace: ans("space"), revenue_year_one: ans("revenue"), licence_timeline: ans("timeline"), setup_budget: ans("budget"),
-    option_1: result.top[0].o.name, option_2: result.top[1].o.name, option_3: result.top[2].o.name,
-    less_suited: result.out.map(x=>x[0]).join("; "),
     lead_score: result.score, qualified: result.qualified ? "yes" : "no",
-    quiz: "Free Zone Doctor diagnosis", submitted_at: new Date().toISOString(), page_url: location.href.split("#")[0],
-    utm_source: src.get("utm_source")||src.get("src")||"", utm_medium: src.get("utm_medium")||"",
-    utm_campaign: src.get("utm_campaign")||"", utm_content: src.get("utm_content")||""
+    quiz: "Free Zone Doctor diagnosis", submitted_at: new Date().toISOString(), page_url: location.href.split("#")[0]
   };
   if(!CONFIG.WEBHOOK_URL) { console.info("Lead (preview, not sent):",payload); return; }
   const asForm = () => { const f=new URLSearchParams(); for(const k in payload) f.append(k,String(payload[k])); return f; };
