@@ -144,7 +144,6 @@ const CONFIG = {
   GUIDE_URL: "",                                            // link to the UAE Business Setup Guide
   WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/qz8eYoPSulYEd5FDmRrh/webhook-trigger/6d5aa863-6a3a-4f7d-b8bf-49259115d9bd" // GoHighLevel inbound webhook
 };
-const QUALIFY_AT = 6; // score needed to show the booking call first
 
 const Q = [
  {id:"activity",q:"What will your company mainly do?",hint:"Pick the closest. Your activities decide which licences can cover you.",o:[
@@ -293,7 +292,7 @@ function diagnose(){
   checks.push(["Put your corporate tax deadline in the calendar","Your company must register for corporate tax within three months of incorporation. Missing it can cost AED 10,000."]);
 
   let score = 0; for(const k in SCORE) score += SCORE[k][a[k]]||0;
-  const qualified = score>=QUALIFY_AT && a.timeline!=="research";
+  const qualified = a.timeline!=="later"; // only "In 3–6 months" is disqualified
   return {top,out,checks:checks.slice(0,4),score,qualified,route:{t:top[0].o.name}};
 }
 
